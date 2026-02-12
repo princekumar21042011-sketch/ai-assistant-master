@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Assistant Master</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color: white;
+    text-align: center;
+}
+
+.container {
+    padding: 40px 20px;
+}
+
+h1 {
+    font-size: 38px;
+}
+
+p {
+    font-size: 18px;
+}
+
+.btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    background: white;
+    color: #203a43;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #ddd;
+}
+
+.mic-btn {
+    margin-top: 30px;
+    font-size: 40px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.response-box {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Welcome to AI Assistant Master</h1>
+    <p>Experience the future of intelligent voice technology</p>
+
+    <button class="btn" onclick="redirect()">Visit Official Website</button>
+
+    <div>
+        <button class="mic-btn" onclick="startListening()">🎤</button>
+        <p>Tap the mic and speak</p>
+    </div>
+
+    <div class="response-box">
+        <p id="output">Your assistant response will appear here...</p>
+    </div>
+</div>
+
+<script>
+function redirect() {
+    window.location.href = "https://yourwebsite.com";
+}
+
+function startListening() {
+    if (!('webkitSpeechRecognition' in window)) {
+        alert("Voice recognition not supported in this browser.");
+        return;
+    }
+
+    const recognition = new webkitSpeechRecognition();
+    recognition.lang = "en-US";
+    recognition.start();
+
+    recognition.onresult = function(event) {
+        const speech = event.results[0][0].transcript;
+        document.getElementById("output").innerText = "You said: " + speech;
+        speakResponse("You said " + speech);
+    };
+}
+
+function speakResponse(message) {
+    const speech = new SpeechSynthesisUtterance();
+    speech.text = message;
+    speech.lang = "en-US";
+    window.speechSynthesis.speak(speech);
+}
+</script>
+
+</body>
+  </html>
